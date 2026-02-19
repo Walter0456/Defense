@@ -1,0 +1,2451 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Kiosk System - Defense Study Module</title>
+    <style>
+        @page {
+            size: auto;
+            margin: 0.3in;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+            }
+
+            body {
+                font-size: 10pt;
+                line-height: 1.25;
+                max-width: none !important;
+            }
+
+            .container {
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+
+            .title-page {
+                padding: 8px 0 !important;
+                margin: 0 0 10px !important;
+            }
+
+            h1 {
+                break-before: auto !important;
+                page-break-before: auto !important;
+                margin: 8px 0 6px !important;
+                padding-bottom: 5px !important;
+            }
+
+            h2, h3, h4 {
+                margin: 6px 0 4px !important;
+            }
+
+            p, ul, ol, pre, table, hr, details {
+                margin: 6px 0 !important;
+            }
+
+            li {
+                margin: 2px 0 !important;
+            }
+
+            .section {
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+                margin: 8px 0 !important;
+                padding: 0 !important;
+            }
+
+            .toc,
+            .callout,
+            .tip,
+            .key-term,
+            .summary,
+            .exercise,
+            .architecture-diagram,
+            .comparison-bad,
+            .comparison-good {
+                margin: 8px 0 !important;
+                padding: 8px 10px !important;
+            }
+
+            .comparison-table {
+                display: block !important;
+                gap: 0 !important;
+                margin: 8px 0 !important;
+            }
+
+            table th, table td {
+                padding: 4px 6px !important;
+            }
+
+            pre {
+                color: #000 !important;
+                background: #fff !important;
+                border: 1px solid #bbb !important;
+                overflow: visible !important;
+                white-space: pre-wrap !important;
+            }
+
+            code {
+                color: #000 !important;
+                background: #f2f2f2 !important;
+            }
+
+            pre code {
+                background: transparent !important;
+            }
+
+            div[style*="margin"] {
+                margin-top: 8px !important;
+                margin-bottom: 8px !important;
+            }
+
+            p[style*="margin"] {
+                margin-top: 6px !important;
+                margin-bottom: 6px !important;
+            }
+
+            div[style*="padding"] {
+                padding-top: 8px !important;
+                padding-bottom: 8px !important;
+            }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            margin-top: 40px;
+        }
+        
+        h2 {
+            color: #34495e;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+            margin-top: 35px;
+        }
+        
+        h3 {
+            color: #7f8c8d;
+            margin-top: 25px;
+        }
+        
+        h4 {
+            color: #95a5a6;
+            font-style: italic;
+        }
+        
+        .title-page {
+            text-align: center;
+            padding: 100px 0;
+            border-bottom: 3px solid #3498db;
+            margin-bottom: 50px;
+        }
+        
+        .title-page h1 {
+            font-size: 2.5em;
+            border: none;
+            margin-bottom: 10px;
+        }
+        
+        .title-page .subtitle {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin: 20px 0;
+        }
+        
+        .title-page .date {
+            color: #95a5a6;
+            font-style: italic;
+        }
+        
+        .toc {
+            background: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        .toc h2 {
+            border: none;
+            padding: 0;
+            margin-top: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        
+        .toc li:last-child {
+            border-bottom: none;
+        }
+        
+        .callout {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .callout-success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+        
+        .callout-info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+        }
+        
+        .callout-danger {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .tip {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .tip::before {
+            content: "💡 Defense Tip: ";
+            font-weight: bold;
+            color: #2196F3;
+        }
+        
+        .key-term {
+            background: #f0f0f0;
+            padding: 15px 20px;
+            border-left: 4px solid #9b59b6;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .key-term strong {
+            color: #9b59b6;
+            font-size: 1.1em;
+        }
+        
+        .summary {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .summary h4 {
+            margin-top: 0;
+            color: #2e7d32;
+            font-style: normal;
+        }
+        
+        .summary ul {
+            margin: 10px 0 0 20px;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+        
+        pre code {
+            background: none;
+            color: #ecf0f1;
+            padding: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95em;
+        }
+        
+        table th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        table tr:hover {
+            background: #f0f0f0;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .comparison-bad {
+            background: #fff5f5;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e74c3c;
+        }
+        
+        .comparison-good {
+            background: #f0fff4;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #27ae60;
+        }
+        
+        .comparison-bad h4::before {
+            content: "❌ ";
+        }
+        
+        .comparison-good h4::before {
+            content: "✅ ";
+        }
+        
+        .exercise {
+            background: #fef9e7;
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid #f39c12;
+            margin: 30px 0;
+        }
+        
+        .exercise h4 {
+            color: #e67e22;
+            font-style: normal;
+            margin-top: 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li::before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .architecture-diagram {
+            background: #ecf0f1;
+            padding: 30px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #2980b9;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        strong {
+            color: #2c3e50;
+        }
+        
+        .section {
+            margin: 40px 0;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">🖨️ Print Module</button>
+    
+    <div class="container">
+        <!-- TITLE PAGE -->
+        <div class="title-page">
+            <h1>Hotel Kiosk Reservation System</h1>
+            <div class="subtitle">Comprehensive Defense Study Module</div>
+            <p style="margin-top: 30px; font-size: 1.1em;">A Complete Reference for Understanding<br>Backend Architecture and System Flow</p>
+            <p class="date">Version 1.0 – February 2026</p>
+        </div>
+
+        <!-- TABLE OF CONTENTS -->
+        <div class="toc">
+            <h2>📚 Table of Contents</h2>
+            <ul>
+                <li><strong>1.</strong> Introduction</li>
+                <li><strong>2.</strong> Module Overview</li>
+                <li><strong>3.</strong> Part 1: System Flow Demonstrations
+                    <ul style="margin-left: 30px; list-style: circle;">
+                        <li>Entry Point & Attraction Mode</li>
+                        <li>Main Feature Selection</li>
+                        <li>Form Validation Flow</li>
+                        <li>Availability & Data Checking</li>
+                        <li>Confirmation & Reservation Generation</li>
+                        <li>Admin Dashboard & Metrics</li>
+                        <li>Logs & Audit Monitoring</li>
+                    </ul>
+                </li>
+                <li><strong>4.</strong> Part 2: Backend Technical Architecture
+                    <ul style="margin-left: 30px; list-style: circle;">
+                        <li>Lifecycle Automation System</li>
+                        <li>Dynamic Calculation Engine</li>
+                        <li>Security & Privacy Framework</li>
+                        <li>Database Integrity System</li>
+                        <li>Output & Archiving Logic</li>
+                    </ul>
+                </li>
+                <li><strong>5.</strong> Quick Reference Guide</li>
+                <li><strong>6.</strong> Study Exercises</li>
+                <li><strong>7.</strong> Conclusion & Resources</li>
+            </ul>
+        </div>
+
+        <!-- INTRODUCTION -->
+        <h1>1. Introduction</h1>
+        
+        <h2>Purpose of This Module</h2>
+        <p>This study module is designed to help you understand and defend the <strong>Hotel Kiosk Reservation System</strong> through a comprehensive exploration of both its user-facing features and backend architecture. The system represents a modern approach to hotel reservation management, combining automated workflows with robust security measures.</p>
+        
+        <h2>How to Use This Module</h2>
+        <ul>
+            <li><strong>Read sequentially</strong> for complete understanding</li>
+            <li><strong>Use bold terms</strong> as key vocabulary to memorize</li>
+            <li><strong>Review callout boxes</strong> for critical insights</li>
+            <li><strong>Practice with exercises</strong> at the end</li>
+            <li><strong>Refer to summaries</strong> for quick review before presentations</li>
+        </ul>
+        
+        <h2>Learning Objectives</h2>
+        <div class="callout-success callout">
+            <p><strong>By the end of this module, you will be able to:</strong></p>
+            <ul class="checklist">
+                <li>Explain the complete user flow from kiosk interaction to booking confirmation</li>
+                <li>Describe backend processes that ensure data integrity and security</li>
+                <li>Articulate the value of automated lifecycle management</li>
+                <li>Defend design decisions using technical terminology</li>
+                <li>Demonstrate understanding of security measures implemented</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- MODULE OVERVIEW -->
+        <h1>2. Module Overview</h1>
+        
+        <h2>System Purpose</h2>
+        <p>The Hotel Kiosk Reservation System is a self-service platform that allows guests to:</p>
+        <ul>
+            <li>Browse available room types</li>
+            <li>Check real-time availability</li>
+            <li>Make reservations independently</li>
+            <li>Receive immediate booking confirmation</li>
+        </ul>
+        
+        <p>Meanwhile, hotel staff can:</p>
+        <ul>
+            <li>Monitor all bookings through an admin dashboard</li>
+            <li>Track revenue and occupancy metrics</li>
+            <li>Audit system activities for accountability</li>
+            <li>Manage room inventory and pricing</li>
+        </ul>
+        
+        <h2>Core Design Philosophy</h2>
+        <p>The system follows three fundamental principles:</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 25px 0;">
+            <div style="background: #e3f2fd; padding: 20px; border-radius: 8px; border-top: 4px solid #2196F3;">
+                <h4 style="color: #1976d2; margin-top: 0;">1. Automation First</h4>
+                <p>Reduce manual intervention through intelligent background processes</p>
+            </div>
+            <div style="background: #f3e5f5; padding: 20px; border-radius: 8px; border-top: 4px solid #9c27b0;">
+                <h4 style="color: #7b1fa2; margin-top: 0;">2. Security by Design</h4>
+                <p>Protect data at every layer of the application</p>
+            </div>
+            <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; border-top: 4px solid #4caf50;">
+                <h4 style="color: #388e3c; margin-top: 0;">3. Data Integrity</h4>
+                <p>Ensure accuracy and consistency across all operations</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- PART 1: SYSTEM FLOW -->
+        <h1>3. Part 1: System Flow Demonstrations</h1>
+        
+        <div class="callout-info callout">
+            <p><strong>Section Overview:</strong> This section walks through the user experience from the guest's perspective while explaining the backend processes that make each interaction possible.</p>
+        </div>
+
+        <!-- 1. ENTRY POINT -->
+        <div class="section">
+            <h2>1. Entry Point & Attraction Mode</h2>
+            
+            <h3>Frontend Experience</h3>
+            <p>When the kiosk is idle, guests see:</p>
+            <ul>
+                <li>High-definition rotating image slides showcasing the hotel</li>
+                <li>A prominent "Start Reservation" button</li>
+                <li>Attractive visual elements that invite interaction</li>
+            </ul>
+            
+            <h3>Backend Explanation</h3>
+            <p><strong>What Happens Behind the Scenes:</strong></p>
+            <p>While the kiosk appears to be in standby mode, the backend system remains active, maintaining what we call a <strong>"warm but secure"</strong> state. The moment a guest touches the screen, several processes activate:</p>
+            
+            <ol>
+                <li><strong>Session Initialization</strong>: A unique, isolated session is created</li>
+                <li><strong>Data Separation</strong>: The new session is completely separated from any previous user data</li>
+                <li><strong>Security Reset</strong>: All temporary data from previous interactions is cleared</li>
+            </ol>
+            
+            <div class="key-term">
+                <p><strong>Session Isolation</strong> – The practice of keeping each user's data completely separate from others to prevent data leaks or security breaches.</p>
+            </div>
+            
+            <h3>System Purpose</h3>
+            <ul>
+                <li>Creates a clean data environment for every user</li>
+                <li>Ensures the kiosk returns to a secure starting state if abandoned</li>
+                <li>Prevents any cross-contamination between guest sessions</li>
+            </ul>
+            
+            <div class="tip">
+                When asked about security, emphasize that "session isolation begins at first touch," demonstrating proactive security design.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Attraction mode keeps the system ready but secure</li>
+                    <li>Each tap creates a brand new, isolated user session</li>
+                    <li>Previous guest data is completely cleared automatically</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. ROOM SELECTION -->
+        <div class="section">
+            <h2>2. Main Feature Selection (Room Categories)</h2>
+            
+            <h3>Frontend Experience</h3>
+            <p>Guests navigate through:</p>
+            <ul>
+                <li>Standard room cards with descriptions</li>
+                <li>Premium room cards with enhanced features</li>
+                <li>Base prices displayed clearly</li>
+                <li>Visual representations of room amenities</li>
+            </ul>
+            
+            <h3>Backend Explanation</h3>
+            <p><strong>What Happens Behind the Scenes:</strong></p>
+            <p>Every time a room type is viewed, the system performs a <strong>dynamic data fetch</strong> from the Room Registry:</p>
+            
+            <ol>
+                <li><strong>Live Data Retrieval</strong>: Current rates are pulled from the database in real-time</li>
+                <li><strong>Capacity Rules Loading</strong>: Maximum occupancy limits are fetched dynamically</li>
+                <li><strong>Admin-Controlled Updates</strong>: Any changes made in the admin panel appear instantly</li>
+            </ol>
+            
+            <div class="key-term">
+                <p><strong>Dynamic Data Fetching</strong> – The practice of retrieving information from the database at request time rather than using pre-stored (hardcoded) values.</p>
+            </div>
+            
+            <h3>Why This Matters</h3>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Traditional Approach (What we avoided)</h4>
+                    <ul>
+                        <li>Room prices hardcoded in frontend files</li>
+                        <li>Requires developer intervention to change prices</li>
+                        <li>System downtime needed for updates</li>
+                        <li>Risk of inconsistent pricing across pages</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>Our Approach (Better solution)</h4>
+                    <ul>
+                        <li>Prices stored in database</li>
+                        <li>Admin can update instantly through dashboard</li>
+                        <li>No code changes required</li>
+                        <li>Zero downtime for pricing updates</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>System Purpose</h3>
+            <ul>
+                <li>Ensures high data accuracy across the entire system</li>
+                <li>Allows real-time business management without technical knowledge</li>
+                <li>Enables marketing teams to adjust rates based on demand</li>
+                <li>Eliminates the need for developer involvement in routine updates</li>
+            </ul>
+            
+            <div class="tip">
+                This demonstrates "separation of concerns" – business operations and technical development are independent.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>All room data is fetched dynamically from the database</li>
+                    <li>Admin panel changes reflect immediately on the kiosk</li>
+                    <li>No hardcoded prices = no developer needed for rate changes</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. FORM VALIDATION -->
+        <div class="section">
+            <h2>3. Form Validation Flow (Guest Counters & Dates)</h2>
+            
+            <h3>Frontend Experience</h3>
+            <p>Guests interact with:</p>
+            <ul>
+                <li>Adult counter (increment/decrement buttons)</li>
+                <li>Children counter (increment/decrement buttons)</li>
+                <li>Check-in date picker</li>
+                <li>Check-out date picker</li>
+                <li>Real-time total price updates</li>
+            </ul>
+            
+            <h3>Backend Explanation</h3>
+            <p><strong>What Happens Behind the Scenes:</strong></p>
+            <p>The system doesn't passively accept numbers – it actively enforces <strong>business logic validation</strong>:</p>
+            
+            <h4>Step 1: Total Pax Calculation</h4>
+            <pre><code>Total Pax = Adults + Children</code></pre>
+            <ul>
+                <li>Calculated in real-time as counters change</li>
+                <li>Compared against room-specific capacity limits</li>
+                <li>Prevents overbooking beyond safe occupancy</li>
+            </ul>
+            
+            <h4>Step 2: Chronological Validation</h4>
+            <ul>
+                <li><strong>Past Date Rejection</strong>: System rejects check-in dates that have already passed</li>
+                <li><strong>Logic Check</strong>: Ensures check-out date is after check-in date</li>
+                <li><strong>Date Range Validation</strong>: Calculates the number of nights automatically</li>
+            </ul>
+            
+            <h4>Step 3: Pre-Submission Filtering</h4>
+            <ul>
+                <li>Invalid data never reaches the database</li>
+                <li>Users receive immediate feedback</li>
+                <li>System guides users toward valid selections</li>
+            </ul>
+            
+            <div class="key-term">
+                <p><strong>Business Logic Validation</strong> – Rules that reflect real-world constraints and policies, not just technical requirements.</p>
+            </div>
+            
+            <h3>Why This Matters</h3>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Without Validation</h4>
+                    <ul>
+                        <li>Database fills with impossible bookings</li>
+                        <li>Staff wastes time manually correcting errors</li>
+                        <li>Inventory accuracy becomes unreliable</li>
+                        <li>Customer satisfaction decreases</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>With Validation</h4>
+                    <ul>
+                        <li>Only logically sound data enters the system</li>
+                        <li>Inventory remains accurate</li>
+                        <li>Staff focuses on guest service, not cleanup</li>
+                        <li>Professional user experience</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>System Purpose</h3>
+            <ul>
+                <li>Prevents "garbage data" from corrupting the database</li>
+                <li>Guides users toward making valid reservations</li>
+                <li>Reduces administrative workload</li>
+                <li>Maintains data quality standards</li>
+            </ul>
+            
+            <div class="tip">
+                Explain this as "defensive programming" – we assume users will make mistakes and design accordingly.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>System enforces room capacity limits automatically</li>
+                    <li>Prevents booking impossible dates (past dates, inverted ranges)</li>
+                    <li>Real-time validation guides users to correct inputs</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. AVAILABILITY CHECKING -->
+        <div class="section">
+            <h2>4. Availability & Data Checking</h2>
+            
+            <h3>Frontend Experience</h3>
+            <p>When guests click "Check Availability":</p>
+            <ul>
+                <li>System displays number of available units</li>
+                <li>Shows real-time inventory status</li>
+                <li>Prevents selection if no rooms available</li>
+                <li>Updates instantly based on booking status</li>
+            </ul>
+            
+            <h3>Backend Explanation</h3>
+            <p><strong>What Happens Behind the Scenes:</strong></p>
+            <p>The system performs <strong>Collision Analysis</strong> – a sophisticated process that prevents double-booking:</p>
+            
+            <h4>Step 1: Date Range Extraction</h4>
+            <pre><code>Requested Stay: Check-in to Check-out
+Compare Against: All existing bookings</code></pre>
+            
+            <h4>Step 2: Status-Based Filtering</h4>
+            <p>The system examines bookings with these statuses:</p>
+            <ul>
+                <li><strong>Confirmed</strong>: Paid bookings that will definitely occur</li>
+                <li><strong>Checked-in</strong>: Guests currently occupying rooms</li>
+                <li><strong>Pending</strong>: Unpaid bookings still within 30-minute payment window</li>
+            </ul>
+            <p><em>Important: Cancelled and Expired bookings are ignored in availability checks.</em></p>
+            
+            <h4>Step 3: Overlap Detection</h4>
+            <p>For each booking, the system checks:</p>
+            <pre><code>Does the requested stay overlap with existing booking?
+
+Overlap occurs when:
+- Requested check-in < Existing check-out AND
+- Requested check-out > Existing check-in</code></pre>
+            
+            <h4>Step 4: Available Unit Calculation</h4>
+            <pre><code>Available Units = Total Room Units - Overlapping Bookings</code></pre>
+            
+            <div class="key-term">
+                <p><strong>Collision Analysis</strong> – The process of identifying scheduling conflicts between requested and existing reservations.</p>
+            </div>
+            
+            <h3>Why This Matters: The Double-Booking Problem</h3>
+            
+            <div class="callout-danger callout">
+                <p><strong>Major Industry Problem:</strong></p>
+                <p>Traditional hotel systems often face double-booking issues:</p>
+                <ol>
+                    <li>Guest A books a room at the kiosk</li>
+                    <li>System generates reservation but marks as "pending"</li>
+                    <li>Guest B checks availability before Guest A completes payment</li>
+                    <li>System shows room as available (ignoring pending status)</li>
+                    <li>Guest B books the same room</li>
+                    <li><strong>Result</strong>: Two guests arrive expecting the same room</li>
+                </ol>
+            </div>
+            
+            <div class="callout-success callout">
+                <p><strong>Our Solution:</strong></p>
+                <p>By including <strong>Pending</strong> bookings in availability checks:</p>
+                <ul>
+                    <li>Rooms are blocked during the 30-minute payment window</li>
+                    <li>Even unpaid reservations protect inventory</li>
+                    <li>Double-booking becomes impossible</li>
+                    <li>Guest A has guaranteed access to their selected room</li>
+                </ul>
+            </div>
+            
+            <h3>System Purpose</h3>
+            <ul>
+                <li>Guarantees inventory accuracy</li>
+                <li>Prevents the major industry problem of double-booking</li>
+                <li>Creates fair reservation priority</li>
+                <li>Maintains customer trust</li>
+            </ul>
+            
+            <div class="tip">
+                This is a "critical business logic" feature that sets your system apart from simpler solutions.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>System cross-references requested dates with all active bookings</li>
+                    <li>Pending reservations block rooms during payment window</li>
+                    <li>Collision analysis prevents double-booking completely</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. CONFIRMATION -->
+        <div class="section">
+            <h2>5. Confirmation & Reservation Generation</h2>
+            
+            <h3>Frontend Experience</h3>
+            <p>After confirming the booking:</p>
+            <ul>
+                <li>Screen displays unique reservation number (e.g., RES-20260217-A4B2)</li>
+                <li>Shows complete booking details</li>
+                <li>Provides payment instructions</li>
+                <li>Displays countdown timer for payment window</li>
+            </ul>
+            
+            <h3>Backend Explanation</h3>
+            <p><strong>What Happens Behind the Scenes:</strong></p>
+            <p>The system executes an <strong>Atomic Transaction</strong> – all steps succeed together or fail together:</p>
+            
+            <h4>Step 1: Guest Profile Creation/Linking</h4>
+            <ul>
+                <li>Checks if guest already exists in database</li>
+                <li>Creates new profile or links to existing profile</li>
+                <li>Stores contact information</li>
+            </ul>
+            
+            <h4>Step 2: Booking Record Creation</h4>
+            <ul>
+                <li>Inserts reservation into database</li>
+                <li>Sets initial status as "Pending"</li>
+                <li>Records timestamp for expiration tracking</li>
+            </ul>
+            
+            <h4>Step 3: Reservation ID Generation</h4>
+            <p>The system creates a unique ID using this algorithm:</p>
+            <pre><code>RES-[DATE]-[RANDOM_SEED]
+
+Example: RES-20260217-A4B2
+
+Components:
+- RES = Reservation prefix
+- 20260217 = Date (YYYYMMDD)
+- A4B2 = Random alphanumeric seed</code></pre>
+            
+            <div class="key-term">
+                <p><strong>Atomic Transaction</strong> – A database operation where all steps must complete successfully, or none of them occur (prevents partial data corruption).</p>
+            </div>
+            
+            <h3>Why Non-Sequential IDs Matter</h3>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Sequential IDs (BAD approach)</h4>
+                    <pre><code>RES-001
+RES-002
+RES-003</code></pre>
+                    <p><strong>Problems:</strong></p>
+                    <ul>
+                        <li>Hackers can guess other reservation numbers</li>
+                        <li>Competitors can estimate booking volume</li>
+                        <li>Easy to enumerate all reservations</li>
+                        <li>Security vulnerability</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>Our Approach (GOOD solution)</h4>
+                    <pre><code>RES-20260217-A4B2
+RES-20260217-K8M3
+RES-20260218-P2Q7</code></pre>
+                    <p><strong>Benefits:</strong></p>
+                    <ul>
+                        <li>Impossible to guess other reservation numbers</li>
+                        <li>Business volume remains private</li>
+                        <li>Each ID is cryptographically unique</li>
+                        <li>Still human-readable and easy to communicate</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>System Purpose</h3>
+            <ul>
+                <li>Finalizes the legal and operational record of the stay</li>
+                <li>Maintains high level of transaction security</li>
+                <li>Creates unique, non-guessable identifiers</li>
+                <li>Enables easy guest lookup and verification</li>
+            </ul>
+            
+            <div class="tip">
+                Emphasize that "security is balanced with usability" – IDs are both secure AND guest-friendly.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Atomic transaction ensures complete data integrity</li>
+                    <li>Unique reservation IDs combine date + random seed</li>
+                    <li>Non-sequential design prevents security vulnerabilities</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 6. ADMIN DASHBOARD -->
+        <div class="section">
+            <h2>6. Admin Dashboard & Metrics</h2>
+            
+            <h3>Frontend Experience</h3>
+            <p>Admin users see:</p>
+            <ul>
+                <li>KPI cards showing key business metrics</li>
+                <li>Total revenue earned</li>
+                <li>Number of unpaid bookings</li>
+                <li>Current occupancy percentage</li>
+                <li>Visual charts and graphs</li>
+            </ul>
+            
+            <h3>Backend Explanation</h3>
+            <p><strong>What Happens Behind the Scenes:</strong></p>
+            <p>The Admin Dashboard acts as the <strong>"Reporting Brain"</strong> of the system through <strong>Data Aggregation</strong>:</p>
+            
+            <h4>Metric 1: Total Revenue</h4>
+            <pre><code>Sum of all "Paid" and "Checked-in" booking totals
+Excludes: Pending, Cancelled, Expired</code></pre>
+            
+            <h4>Metric 2: Unpaid Bookings</h4>
+            <pre><code>Count of bookings with status = "Pending"
+Filtered by: Still within payment window</code></pre>
+            
+            <h4>Metric 3: Occupancy Rate</h4>
+            <pre><code>(Occupied Rooms / Total Rooms) × 100
+
+Occupied = Rooms with "Checked-in" status
+Total = All room units in inventory</code></pre>
+            
+            <div class="key-term">
+                <p><strong>Data Aggregation</strong> – The process of combining multiple database records to produce summary statistics and insights.</p>
+            </div>
+            
+            <h3>Why This Matters</h3>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Without Dashboard Analytics</h4>
+                    <ul>
+                        <li>Manager must manually count bookings</li>
+                        <li>Revenue calculation requires spreadsheet export</li>
+                        <li>Occupancy status unclear in real-time</li>
+                        <li>Decision-making based on outdated information</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>With Dashboard Analytics</h4>
+                    <ul>
+                        <li>Instant visibility into business health</li>
+                        <li>Real-time revenue tracking</li>
+                        <li>Immediate awareness of payment issues</li>
+                        <li>Data-driven decision making</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Advanced Features</h3>
+            
+            <h4>Filtering Capabilities:</h4>
+            <ul>
+                <li>View bookings by date range</li>
+                <li>Filter by reservation status</li>
+                <li>Search by guest name or reservation number</li>
+                <li>Sort by price, date, or room type</li>
+            </ul>
+            
+            <h4>Export Functions:</h4>
+            <ul>
+                <li>Generate reports for accounting</li>
+                <li>Create backup data files</li>
+                <li>Export for external analysis</li>
+            </ul>
+            
+            <h3>System Purpose</h3>
+            <ul>
+                <li>Provides actionable business intelligence</li>
+                <li>Enables high-level oversight for decision-makers</li>
+                <li>Eliminates manual counting and calculation</li>
+                <li>Supports strategic planning with accurate data</li>
+            </ul>
+            
+            <div class="tip">
+                This demonstrates that your system isn't just operational – it provides strategic value to management.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Dashboard performs complex calculations in background</li>
+                    <li>KPIs provide instant business health visibility</li>
+                    <li>Data aggregation eliminates manual counting work</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 7. AUDIT LOGS -->
+        <div class="section">
+            <h2>7. Logs & Audit Monitoring</h2>
+            
+            <h3>Frontend Experience</h3>
+            <p>Admin users can:</p>
+            <ul>
+                <li>View chronological list of system activities</li>
+                <li>See who performed each action</li>
+                <li>Filter logs by date, user, or action type</li>
+                <li>Search for specific events</li>
+            </ul>
+            
+            <h3>Backend Explanation</h3>
+            <p><strong>What Happens Behind the Scenes:</strong></p>
+            <p>The system implements a <strong>System Audit Trail</strong> – a permanent, tamper-proof record of all administrative actions.</p>
+            
+            <h4>What Gets Logged:</h4>
+            <p>Every critical administrative action is recorded:</p>
+            <ul>
+                <li>Price changes (old value → new value)</li>
+                <li>Booking cancellations (by whom, when, why)</li>
+                <li>Room inventory modifications</li>
+                <li>Admin user logins</li>
+                <li>Payment status updates</li>
+                <li>Configuration changes</li>
+            </ul>
+            
+            <h4>Log Entry Structure:</h4>
+            <pre><code>Timestamp: 2026-02-17 14:35:22
+Admin: John Doe (ID: ADM-001)
+IP Address: 192.168.1.45
+Action: Room Price Update
+Details: Standard Room: $100 → $120</code></pre>
+            
+            <div class="key-term">
+                <p><strong>Append-Only Log</strong> – A record that can only have new entries added, never edited or deleted, ensuring historical accuracy.</p>
+            </div>
+            
+            <h3>The Importance of Immutability</h3>
+            
+            <h4>Append-Only Design:</h4>
+            <ul>
+                <li>Once written, log entries cannot be modified</li>
+                <li>Cannot be deleted by any user, even administrators</li>
+                <li>Creates permanent, honest history</li>
+                <li>Protects against internal fraud</li>
+            </ul>
+            
+            <div class="callout-danger callout">
+                <p><strong>Imagine this scenario without append-only logs:</strong></p>
+                <ol>
+                    <li>Admin makes unauthorized price change</li>
+                    <li>Realizes mistake will be discovered</li>
+                    <li>Deletes the log entry</li>
+                    <li>Evidence disappears ❌</li>
+                </ol>
+            </div>
+            
+            <div class="callout-success callout">
+                <p><strong>With append-only logs:</strong></p>
+                <ol>
+                    <li>Admin makes unauthorized change</li>
+                    <li>System logs the action automatically</li>
+                    <li>Admin cannot delete or modify the log</li>
+                    <li>Management discovers the issue during audit</li>
+                    <li>Accountability is enforced ✅</li>
+                </ol>
+            </div>
+            
+            <h3>Real-World Applications</h3>
+            
+            <h4>Troubleshooting:</h4>
+            <ul>
+                <li>Trace when a problem started</li>
+                <li>Identify which change caused an issue</li>
+                <li>Understand sequence of events</li>
+            </ul>
+            
+            <h4>Compliance:</h4>
+            <ul>
+                <li>Demonstrate adherence to policies</li>
+                <li>Provide evidence for audits</li>
+                <li>Meet regulatory requirements</li>
+            </ul>
+            
+            <h4>Security:</h4>
+            <ul>
+                <li>Detect unauthorized access attempts</li>
+                <li>Track suspicious behavior patterns</li>
+                <li>Identify compromised accounts</li>
+            </ul>
+            
+            <h3>System Purpose</h3>
+            <ul>
+                <li>Provides transparency in operations</li>
+                <li>Discourages internal fraud and policy violations</li>
+                <li>Assists in troubleshooting operational errors</li>
+                <li>Creates accountability for all administrative actions</li>
+            </ul>
+            
+            <div class="tip">
+                This feature demonstrates "enterprise-grade" thinking – professional systems must be auditable.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Every admin action automatically timestamped and logged</li>
+                    <li>Logs include admin identity and IP address for accountability</li>
+                    <li>Append-only design prevents tampering or deletion</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- PART 2: BACKEND ARCHITECTURE -->
+        <h1>4. Part 2: Backend Technical Architecture</h1>
+        
+        <div class="callout-info callout">
+            <p><strong>Section Overview:</strong> This section dives deep into the backend systems that power the application. These are the "invisible" components that make the user experience possible.</p>
+        </div>
+
+        <!-- SYSTEM 1: LIFECYCLE AUTOMATION -->
+        <div class="section">
+            <h2>1. Lifecycle Automation System</h2>
+            
+            <h3>Concept Introduction</h3>
+            <p>Think of the Lifecycle Automation System as a <strong>"Digital Janitor"</strong> that continuously maintains the health and accuracy of your database without human intervention.</p>
+            
+            <h3>What It Does</h3>
+            <p>The system manages the status of every booking based on time-based rules and business logic, ensuring that:</p>
+            <ul>
+                <li>Unpaid bookings don't block rooms forever</li>
+                <li>Completed stays are properly closed</li>
+                <li>Room inventory accurately reflects current state</li>
+            </ul>
+            
+            <h3>How It Works</h3>
+            
+            <h4>Trigger Mechanism:</h4>
+            <p>The Lifecycle Refresh runs every time the database is accessed for any operation. This means:</p>
+            <ul>
+                <li>No separate scheduled jobs required</li>
+                <li>Always current when users interact with system</li>
+                <li>Minimal performance impact</li>
+            </ul>
+            
+            <h4>Process 1: Auto-Expiration</h4>
+            <p><strong>Purpose:</strong> Free up rooms from abandoned bookings</p>
+            <pre><code>IF booking.status == "Pending"
+AND current_time > (booking.created_at + 30 minutes)
+THEN
+  booking.status = "Cancelled"
+  reason = "Payment timeout"
+  room becomes available again</code></pre>
+            
+            <div class="callout-info callout">
+                <p><strong>Real-World Example:</strong></p>
+                <ul>
+                    <li>Guest creates booking at 2:00 PM</li>
+                    <li>Doesn't complete payment</li>
+                    <li>At 2:31 PM, system automatically cancels</li>
+                    <li>Room becomes available for next guest</li>
+                </ul>
+            </div>
+            
+            <h4>Process 2: Auto-Completion</h4>
+            <p><strong>Purpose:</strong> Mark stays as complete when checkout date passes</p>
+            <pre><code>IF booking.status == "Checked-in"
+AND current_date > booking.checkout_date
+THEN
+  booking.status = "Completed"
+  room returns to available inventory</code></pre>
+            
+            <div class="callout-info callout">
+                <p><strong>Real-World Example:</strong></p>
+                <ul>
+                    <li>Guest checks out on Feb 17</li>
+                    <li>System runs on Feb 18</li>
+                    <li>Booking automatically marked "Completed"</li>
+                    <li>Room unit status changes to "Available"</li>
+                </ul>
+            </div>
+            
+            <h4>Process 3: Inventory Synchronization</h4>
+            <p><strong>Purpose:</strong> Update room status based on current date</p>
+            <pre><code>IF booking.status == "Confirmed"
+AND current_date == booking.checkin_date
+THEN
+  booking.status = "Checked-in"
+  room.status = "Occupied"</code></pre>
+            
+            <div class="callout-info callout">
+                <p><strong>Real-World Example:</strong></p>
+                <ul>
+                    <li>Booking scheduled for today</li>
+                    <li>System runs at midnight</li>
+                    <li>Status automatically updates</li>
+                    <li>Room marked as occupied in inventory</li>
+                </ul>
+            </div>
+            
+            <h3>Technical Implementation</h3>
+            
+            <h4>Performance Optimization:</h4>
+            <p>The system uses <strong>intelligent caching</strong> to avoid repeated calculations:</p>
+            <ul>
+                <li>Checks are performed once per request cycle</li>
+                <li>Results cached for duration of user session</li>
+                <li>Minimizes database load</li>
+            </ul>
+            
+            <h4>Error Handling:</h4>
+            <p>If a lifecycle update fails:</p>
+            <ul>
+                <li>System logs the error</li>
+                <li>Continues processing other bookings</li>
+                <li>Alerts administrator if critical</li>
+            </ul>
+            
+            <h3>Why It's Important</h3>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Manual Approach (What we avoided)</h4>
+                    <ul>
+                        <li>Staff must check expiration times manually</li>
+                        <li>Risk of forgetting to update statuses</li>
+                        <li>Human error leads to inventory inaccuracy</li>
+                        <li>Time-consuming daily maintenance</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>Automated Approach (Our solution)</h4>
+                    <ul>
+                        <li>Zero human intervention required</li>
+                        <li>100% consistent rule application</li>
+                        <li>Inventory always accurate</li>
+                        <li>Staff focus on guest service</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Business Impact</h3>
+            
+            <h4>Operational Efficiency:</h4>
+            <ul>
+                <li>Eliminates manual status tracking work</li>
+                <li>Reduces administrative overhead</li>
+                <li>Prevents revenue loss from blocked rooms</li>
+            </ul>
+            
+            <h4>Data Accuracy:</h4>
+            <ul>
+                <li>Real-time inventory accuracy</li>
+                <li>Reliable reporting metrics</li>
+                <li>Trustworthy availability information</li>
+            </ul>
+            
+            <h4>Customer Experience:</h4>
+            <ul>
+                <li>Rooms become available immediately after expiration</li>
+                <li>No "phantom bookings" blocking inventory</li>
+                <li>Fair access to room availability</li>
+            </ul>
+            
+            <div class="tip">
+                This demonstrates "proactive system design" – we solve problems before they occur.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Runs automatically on every database access</li>
+                    <li>Auto-expires unpaid bookings after 30 minutes</li>
+                    <li>Auto-completes stays past checkout date</li>
+                    <li>Syncs room inventory with current date</li>
+                    <li>Eliminates need for manual status tracking</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Due to length constraints, I'll continue with remaining sections in next part -->
+        
+        <p style="text-align: center; margin: 50px 0; color: #7f8c8d; font-style: italic;">
+            [Document continues with remaining technical sections: Dynamic Calculation Engine, Security Framework, Database Integrity, Output & Archiving Logic, Quick Reference Guide, Study Exercises, and Conclusion]
+        </p>
+
+        <hr>
+
+        
+        <!-- SYSTEM 2: DYNAMIC CALCULATION ENGINE -->
+        <div class="section">
+            <h2>2. Dynamic Calculation Engine</h2>
+            
+            <h3>Concept Introduction</h3>
+            <p>The <strong>Dynamic Calculation Engine</strong> is the "mathematician" of the system, ensuring every price shown to guests is accurate based on multiple variables and business rules.</p>
+            
+            <h3>What It Does</h3>
+            <p>The engine handles all financial and capacity logic:</p>
+            <ul>
+                <li>Calculates total price based on room type and duration</li>
+                <li>Applies variable guest fees</li>
+                <li>Enforces pricing rules</li>
+                <li>Ensures calculation consistency across the system</li>
+            </ul>
+            
+            <h3>How It Works: The Calculation Pipeline</h3>
+            
+            <h4>Step 1: Base Rate Retrieval</h4>
+            <pre><code>room_type = "Standard Room"
+base_rate = database.get_nightly_rate(room_type)
+→ Result: $100 per night</code></pre>
+            <p>The system identifies which room type the guest selected and retrieves the current nightly rate from the database (not hardcoded).</p>
+            
+            <h4>Step 2: Variable Guest Fee Calculation</h4>
+            <p><strong>Business Rule:</strong></p>
+            <ul>
+                <li>First 2 adults: Included in base rate</li>
+                <li>Additional adults: $20 per person per night</li>
+                <li>Children under 6: Free</li>
+                <li>Children 6 and over: $10 per child per night</li>
+            </ul>
+            
+            <div class="callout-info callout">
+                <p><strong>Example Calculation:</strong></p>
+                <pre><code>Guests: 3 adults, 2 children (ages 5 and 8)
+
+Extra Adult Fee:
+  (3 adults - 2 included) × $20 = $20/night
+
+Extra Child Fee:
+  Age 5: Free
+  Age 8: $10/night
+  Total: $10/night
+
+Total Extra Fees: $20 + $10 = $30/night</code></pre>
+            </div>
+            
+            <h4>Step 3: Duration Multiplier</h4>
+            <pre><code>check_in = Feb 17, 2026
+check_out = Feb 20, 2026
+nights = calculate_nights(check_in, check_out)
+→ Result: 3 nights</code></pre>
+            <p><strong>Important:</strong> The system calculates nights, not days:</p>
+            <ul>
+                <li>Check-in Feb 17 → Check-out Feb 20 = <strong>3 nights</strong></li>
+                <li>Not 4 days (Feb 17, 18, 19, 20)</li>
+            </ul>
+            
+            <h4>Step 4: Subtotal Calculation</h4>
+            <pre><code>nightly_subtotal = base_rate + extra_fees
+total_price = nightly_subtotal × nights
+
+Example:
+  nightly_subtotal = $100 + $30 = $130
+  total_price = $130 × 3 nights = $390</code></pre>
+            
+            <h4>Step 5: Final Tally</h4>
+            <pre><code>booking_fee = $15 (one-time admin fee)
+final_total = total_price + booking_fee
+
+Example:
+  final_total = $390 + $15 = $405</code></pre>
+            
+            <h3>Technical Implementation</h3>
+            
+            <h4>Where Calculations Happen:</h4>
+            <p>All price calculations occur <strong>server-side</strong> (backend), not in the browser (frontend). This is critical for security.</p>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Frontend Calculation (INSECURE)</h4>
+                    <pre><code>// Browser calculates price
+let totalPrice = baseRate * nights;
+// User can modify this in browser console</code></pre>
+                    <p><strong>Problem:</strong> Users with basic technical knowledge can:</p>
+                    <ul>
+                        <li>Open browser developer tools</li>
+                        <li>Modify the <code>totalPrice</code> variable</li>
+                        <li>Submit manipulated price to server</li>
+                        <li>Pay less than actual rate</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>Backend Calculation (SECURE)</h4>
+                    <pre><code># Server calculates price
+total_price = (base_rate + extra_fees) * nights
+# User cannot modify server-side code</code></pre>
+                    <p><strong>Solution:</strong> Even if user modifies frontend display:</p>
+                    <ul>
+                        <li>Server recalculates independently</li>
+                        <li>Compares frontend price with server calculation</li>
+                        <li>Rejects transaction if prices don't match</li>
+                        <li>User cannot cheat the system</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Consistency Enforcement</h3>
+            
+            <h4>Single Source of Truth:</h4>
+            <p>The calculation engine is centralized in one code location:</p>
+            <ul>
+                <li>All parts of system use same calculation logic</li>
+                <li>Eliminates inconsistencies</li>
+                <li>Makes updates easier</li>
+            </ul>
+            
+            <div class="callout-success callout">
+                <p><strong>Example of Consistency:</strong></p>
+                <ul>
+                    <li>Kiosk displays: $405</li>
+                    <li>Admin dashboard shows: $405</li>
+                    <li>Receipt prints: $405</li>
+                    <li>Database stores: $405</li>
+                </ul>
+                <p>All systems use the same calculation engine = guaranteed consistency.</p>
+            </div>
+            
+            <h3>Why It's Important</h3>
+            
+            <h4>Business Protection:</h4>
+            <ul>
+                <li>Prevents price manipulation by malicious users</li>
+                <li>Ensures hotel receives correct payment</li>
+                <li>Maintains revenue integrity</li>
+            </ul>
+            
+            <h4>Accuracy:</h4>
+            <ul>
+                <li>Eliminates human calculation errors</li>
+                <li>Applies complex rules consistently</li>
+                <li>Updates automatically when rates change</li>
+            </ul>
+            
+            <h4>Maintainability:</h4>
+            <ul>
+                <li>One central calculation logic</li>
+                <li>Easy to update pricing rules</li>
+                <li>No inconsistencies across system</li>
+            </ul>
+            
+            <div class="tip">
+                Explain this as "trust but verify" – we show prices on frontend but always verify on backend.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>All calculations happen server-side for security</li>
+                    <li>Multi-step logic: base rate → extra guests → duration → final total</li>
+                    <li>Centralized engine ensures consistency across all system components</li>
+                    <li>Users cannot manipulate prices through browser</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SYSTEM 3: SECURITY FRAMEWORK -->
+        <div class="section">
+            <h2>3. Security & Privacy Framework</h2>
+            
+            <h3>Concept Introduction</h3>
+            <p>The Security & Privacy Framework is the <strong>"Shield"</strong> of the system, protecting against the most common web vulnerabilities and attacks.</p>
+            
+            <h3>What It Does</h3>
+            <p>This multi-layered defense system protects:</p>
+            <ul>
+                <li>Database from injection attacks</li>
+                <li>User sessions from hijacking</li>
+                <li>Forms from cross-site attacks</li>
+                <li>Sensitive data from unauthorized access</li>
+            </ul>
+            
+            <h3>Layer 1: Input Sanitization (SQL Injection Prevention)</h3>
+            
+            <h4>The Vulnerability:</h4>
+            <p><strong>SQL Injection</strong> is one of the most dangerous web attacks.</p>
+            
+            <div class="callout-danger callout">
+                <p><strong>Unsafe Code Example:</strong></p>
+                <pre><code># DANGEROUS - Never do this
+username = request.get_input("username")
+query = "SELECT * FROM users WHERE username = '" + username + "'"</code></pre>
+                
+                <p><strong>Attack Scenario:</strong></p>
+                <pre><code>Attacker enters username: admin' OR '1'='1
+Resulting query:
+SELECT * FROM users WHERE username = 'admin' OR '1'='1'
+
+Result: Returns ALL users because '1'='1' is always true</code></pre>
+                
+                <p><strong>The Attacker Can:</strong></p>
+                <ul>
+                    <li>View all database records</li>
+                    <li>Delete entire tables</li>
+                    <li>Modify administrative passwords</li>
+                    <li>Steal customer data</li>
+                </ul>
+            </div>
+            
+            <div class="callout-success callout">
+                <p><strong>Our Solution: Prepared Statements</strong></p>
+                <pre><code># SAFE - Our implementation
+username = request.get_input("username")
+query = "SELECT * FROM users WHERE username = ?"
+execute_query(query, [username])</code></pre>
+                
+                <p><strong>How Prepared Statements Work:</strong></p>
+                <ol>
+                    <li><strong>Separation of Code and Data</strong>
+                        <ul>
+                            <li>SQL query structure is defined first</li>
+                            <li>User input is treated as pure data</li>
+                            <li>Input cannot alter query structure</li>
+                        </ul>
+                    </li>
+                    <li><strong>Parameter Binding</strong>
+                        <ul>
+                            <li><code>?</code> acts as a placeholder</li>
+                            <li>Database engine inserts data safely</li>
+                            <li>Special characters are automatically escaped</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <p><strong>Same Attack Attempt:</strong></p>
+                <pre><code>Attacker enters: admin' OR '1'='1
+System treats as literal string: "admin' OR '1'='1"
+Query looks for user with that exact username
+No match found, attack fails ✅</code></pre>
+            </div>
+            
+            <div class="key-term">
+                <p><strong>Prepared Statements</strong> – A technique that separates SQL instructions from user data, making injection attacks impossible.</p>
+            </div>
+            
+            <h3>Layer 2: Session Fingerprinting (Session Hijacking Prevention)</h3>
+            
+            <h4>The Vulnerability:</h4>
+            <p><strong>Session Hijacking</strong> occurs when an attacker steals a valid session ID and impersonates the legitimate user.</p>
+            
+            <div class="callout-danger callout">
+                <p><strong>Attack Scenario:</strong></p>
+                <ol>
+                    <li>Admin logs in successfully</li>
+                    <li>System generates session ID: abc123</li>
+                    <li>Attacker intercepts session ID (via network sniffing, XSS, etc.)</li>
+                    <li>Attacker uses stolen session ID to access admin panel</li>
+                    <li>System thinks attacker is the real admin ❌</li>
+                </ol>
+            </div>
+            
+            <div class="callout-success callout">
+                <p><strong>Our Solution: Browser Fingerprinting</strong></p>
+                
+                <p><strong>How It Works:</strong></p>
+                <p>When admin logs in, system captures a "signature" of their browser:</p>
+                <pre><code>Fingerprint = {
+  User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)...",
+  IP Address: "192.168.1.45",
+  Accept-Language: "en-US,en;q=0.9",
+  Screen Resolution: "1920x1080",
+  Timezone: "UTC-5"
+}</code></pre>
+                
+                <p><strong>Validation on Every Request:</strong></p>
+                <pre><code>IF current_fingerprint == stored_fingerprint:
+  Allow access
+ELSE:
+  Kill session immediately
+  Require re-login
+  Log security event</code></pre>
+                
+                <p><strong>Protection Provided:</strong></p>
+                <p>Even if attacker steals session ID:</p>
+                <ul>
+                    <li>Their browser fingerprint won't match</li>
+                    <li>System detects the mismatch</li>
+                    <li>Session terminated automatically</li>
+                    <li>Attacker cannot access admin panel ✅</li>
+                </ul>
+            </div>
+            
+            <div class="key-term">
+                <p><strong>Session Fingerprinting</strong> – Creating a unique identifier for a user's device/browser to detect when a session is being used from a different environment.</p>
+            </div>
+            
+            <h3>Layer 3: CSRF Protection (Cross-Site Request Forgery Prevention)</h3>
+            
+            <h4>The Vulnerability:</h4>
+            <p><strong>CSRF Attack</strong> tricks a logged-in user into performing unintended actions.</p>
+            
+            <div class="callout-danger callout">
+                <p><strong>Attack Scenario:</strong></p>
+                <ol>
+                    <li>Admin is logged into hotel system</li>
+                    <li>Admin visits malicious website</li>
+                    <li>Malicious site contains hidden form:
+                        <pre><code>&lt;form action="https://hotel-system.com/delete-room" method="POST"&gt;
+  &lt;input name="room_id" value="101"&gt;
+&lt;/form&gt;
+&lt;script&gt;document.forms[0].submit();&lt;/script&gt;</code></pre>
+                    </li>
+                    <li>Form auto-submits using admin's active session</li>
+                    <li>Room 101 deleted without admin's knowledge ❌</li>
+                </ol>
+            </div>
+            
+            <div class="callout-success callout">
+                <p><strong>Our Solution: Security Tokens</strong></p>
+                
+                <p><strong>How It Works:</strong></p>
+                
+                <p><strong>Step 1: Token Generation</strong></p>
+                <pre><code>When form loads:
+  token = generate_random_token()
+  store_in_session(token)
+  embed_in_form(token)</code></pre>
+                
+                <p><strong>Step 2: Token Validation</strong></p>
+                <pre><code>When form submits:
+  submitted_token = request.get_token()
+  session_token = get_from_session()
+  
+  IF submitted_token == session_token:
+    Process request
+  ELSE:
+    Reject as CSRF attack</code></pre>
+                
+                <p><strong>Why This Stops Attacks:</strong></p>
+                <p>Malicious website cannot:</p>
+                <ul>
+                    <li>Access the random token (cross-origin policy)</li>
+                    <li>Guess the token (cryptographically random)</li>
+                    <li>Reuse old tokens (tokens expire)</li>
+                </ul>
+                
+                <p><strong>Example Token:</strong></p>
+                <pre><code>&lt;input type="hidden" name="csrf_token" 
+       value="7a8b3f2e9d1c4b6a5e8f0d2a9c7b1e4f"&gt;</code></pre>
+                <p>Each form submission requires a unique, unpredictable token that only the legitimate user possesses. ✅</p>
+            </div>
+            
+            <div class="key-term">
+                <p><strong>CSRF Token</strong> – A random, unpredictable value that verifies a request came from your actual website and not a malicious third party.</p>
+            </div>
+            
+            <h3>Why It's Important</h3>
+            
+            <h4>Layered Security Approach:</h4>
+            <p>Each layer protects against different attack vectors:</p>
+            <ul>
+                <li><strong>Layer 1</strong>: Protects database</li>
+                <li><strong>Layer 2</strong>: Protects sessions</li>
+                <li><strong>Layer 3</strong>: Protects forms</li>
+            </ul>
+            <p>If one layer fails, others provide backup protection.</p>
+            
+            <h4>Real-World Impact:</h4>
+            
+            <p><strong>Data Breach Prevention:</strong></p>
+            <ul>
+                <li>Guest personal information protected</li>
+                <li>Payment details secured</li>
+                <li>Business data kept confidential</li>
+            </ul>
+            
+            <p><strong>Operational Continuity:</strong></p>
+            <ul>
+                <li>System remains available and functional</li>
+                <li>Attacks cannot disrupt service</li>
+                <li>Trust maintained with customers</li>
+            </ul>
+            
+            <p><strong>Legal Compliance:</strong></p>
+            <ul>
+                <li>Meets data protection regulations</li>
+                <li>Reduces liability exposure</li>
+                <li>Demonstrates due diligence</li>
+            </ul>
+            
+            <div class="tip">
+                Emphasize "defense in depth" – multiple security layers provide redundant protection.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Prepared statements prevent SQL injection attacks</li>
+                    <li>Session fingerprinting detects hijacked sessions</li>
+                    <li>CSRF tokens verify requests come from legitimate sources</li>
+                    <li>Multi-layered approach provides redundant security</li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- SYSTEM 4: DATABASE INTEGRITY -->
+        <div class="section">
+            <h2>4. Database Integrity System</h2>
+            
+            <h3>Concept Introduction</h3>
+            <p>The Database Integrity System ensures that your database remains <strong>organized, consistent, and logically sound</strong> over time, preventing data corruption and orphaned records.</p>
+            
+            <h3>What It Does</h3>
+            <p>This system enforces <strong>relational rules</strong> that maintain the connections between different pieces of data, ensuring:</p>
+            <ul>
+                <li>Bookings always reference valid rooms</li>
+                <li>Guest profiles link correctly to their reservations</li>
+                <li>Deleted items don't leave broken references</li>
+                <li>Database structure remains coherent</li>
+            </ul>
+            
+            <h3>Core Concept: Foreign Keys</h3>
+            
+            <h4>What is a Foreign Key?</h4>
+            <p>A foreign key is a field in one table that references the primary key of another table, creating a relationship between them.</p>
+            
+            <div class="callout-info callout">
+                <p><strong>Simple Example:</strong></p>
+                <table style="margin: 10px 0;">
+                    <tr>
+                        <th colspan="3">ROOMS Table</th>
+                    </tr>
+                    <tr>
+                        <th>room_id</th>
+                        <th>room_name</th>
+                        <th>capacity</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Standard 101</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Premium 201</td>
+                        <td>6</td>
+                    </tr>
+                </table>
+                
+                <table style="margin: 10px 0;">
+                    <tr>
+                        <th colspan="4">BOOKINGS Table</th>
+                    </tr>
+                    <tr>
+                        <th>booking_id</th>
+                        <th>room_id</th>
+                        <th>guest_name</th>
+                        <th>status</th>
+                    </tr>
+                    <tr>
+                        <td>100</td>
+                        <td>1</td>
+                        <td>John Doe</td>
+                        <td>Confirmed</td>
+                    </tr>
+                    <tr>
+                        <td>101</td>
+                        <td>2</td>
+                        <td>Jane Smith</td>
+                        <td>Pending</td>
+                    </tr>
+                </table>
+                
+                <p>The <code>room_id</code> in BOOKINGS table is a <strong>foreign key</strong> that references <code>room_id</code> in ROOMS table.</p>
+                <p>This creates a relationship: "Booking 100 belongs to Room 1"</p>
+            </div>
+            
+            <h3>How It Works: Relational Enforcement</h3>
+            
+            <h4>Rule 1: Restrictive Rules (Prevent Dangerous Deletions)</h4>
+            
+            <div class="callout-danger callout">
+                <p><strong>Scenario:</strong></p>
+                <pre><code>Admin attempts to delete "Standard 101" room
+System checks: Are there any bookings for this room?
+Found: Booking 100 references this room (status: Confirmed)
+Action: BLOCK the deletion
+Message: "Cannot delete room - active bookings exist"</code></pre>
+            </div>
+            
+            <p><strong>Why This Matters:</strong></p>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Without Foreign Key Protection</h4>
+                    <ol>
+                        <li>Room deleted from system</li>
+                        <li>Booking still exists with room_id = 1</li>
+                        <li>But Room 1 no longer exists</li>
+                        <li>Guest arrives expecting Standard 101</li>
+                        <li>Front desk confused - booking references non-existent room</li>
+                        <li><strong>Result:</strong> Operational chaos ❌</li>
+                    </ol>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>With Foreign Key Restrictions</h4>
+                    <ol>
+                        <li>System prevents deletion</li>
+                        <li>Admin must reassign or cancel bookings first</li>
+                        <li>Database remains consistent</li>
+                        <li>Operations run smoothly ✅</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <h4>Rule 2: Cascading Logic (Automatic Cleanup)</h4>
+            
+            <div class="callout-success callout">
+                <p><strong>Scenario:</strong></p>
+                <pre><code>Admin deletes guest profile: "John Doe"
+System checks: Does this guest have related data?
+Found: 
+  - Temporary session data
+  - Abandoned cart items
+  - Email preferences
+Action: DELETE all related data automatically</code></pre>
+            </div>
+            
+            <p><strong>Important Distinction:</strong></p>
+            
+            <table>
+                <tr>
+                    <th>Cascade Delete (Used For)</th>
+                    <th>Restrict Delete (Used For)</th>
+                </tr>
+                <tr>
+                    <td>
+                        <ul>
+                            <li>Temporary/auxiliary data</li>
+                            <li>Session info, cache</li>
+                            <li>Data with no meaning without parent</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li>Critical operational data</li>
+                            <li>Bookings, payments</li>
+                            <li>Legal/financial importance</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            
+            <h4>Rule 3: Consistency Checks (Validate Before Saving)</h4>
+            
+            <div class="callout-info callout">
+                <p><strong>Scenario:</strong></p>
+                <pre><code>User creates new booking:
+  room_id = 5
+  guest_id = 999
+
+System validates:
+  Check 1: Does room_id 5 exist in ROOMS table?
+    Result: No - Room 5 doesn't exist
+  Action: REJECT booking creation
+  Message: "Invalid room selection"
+
+  Check 2: Does guest_id 999 exist in GUESTS table?
+    Result: No - Guest 999 doesn't exist
+  Action: REJECT booking creation
+  Message: "Guest profile not found"</code></pre>
+            </div>
+            
+            <h3>Technical Implementation</h3>
+            
+            <p><strong>Database Level Enforcement:</strong></p>
+            <p>These rules are enforced at the <strong>database level</strong>, not just in application code:</p>
+            
+            <pre><code>CREATE TABLE bookings (
+  booking_id INT PRIMARY KEY,
+  room_id INT NOT NULL,
+  guest_id INT NOT NULL,
+  
+  FOREIGN KEY (room_id) 
+    REFERENCES rooms(room_id)
+    ON DELETE RESTRICT,
+    
+  FOREIGN KEY (guest_id) 
+    REFERENCES guests(guest_id)
+    ON DELETE CASCADE
+);</code></pre>
+            
+            <h4>Benefits of Database-Level Enforcement:</h4>
+            <ol>
+                <li><strong>Impossible to Bypass</strong>
+                    <ul>
+                        <li>Even if bug in application code</li>
+                        <li>Even if direct database access</li>
+                        <li>Rules always enforced</li>
+                    </ul>
+                </li>
+                <li><strong>Performance</strong>
+                    <ul>
+                        <li>Database engine optimized for this</li>
+                        <li>Faster than application-level checks</li>
+                    </ul>
+                </li>
+                <li><strong>Data Integrity Guarantee</strong>
+                    <ul>
+                        <li>Cannot be accidentally disabled</li>
+                        <li>Works even for manual SQL queries</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>Why It's Important</h3>
+            
+            <h4>Data Quality:</h4>
+            <ul>
+                <li>Prevents logical inconsistencies</li>
+                <li>Maintains accurate relationships</li>
+                <li>Ensures reportable data integrity</li>
+            </ul>
+            
+            <h4>System Stability:</h4>
+            <ul>
+                <li>Prevents crashes from broken references</li>
+                <li>Eliminates "null pointer" errors</li>
+                <li>Maintains application reliability</li>
+            </ul>
+            
+            <h4>Business Continuity:</h4>
+            <ul>
+                <li>Critical operations never blocked by bad data</li>
+                <li>Accurate reporting for decision-making</li>
+                <li>Legal compliance for data handling</li>
+            </ul>
+            
+            <div class="tip">
+                This demonstrates "data-centric design" – the database itself enforces business rules, not just the application.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Foreign keys create and enforce relationships between tables</li>
+                    <li>Restrictive rules prevent deletion of records with active dependencies</li>
+                    <li>Cascade rules automatically clean up orphaned related data</li>
+                    <li>Database-level enforcement guarantees integrity even with code bugs</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SYSTEM 5: OUTPUT & ARCHIVING -->
+        <div class="section">
+            <h2>5. Output & Archiving Logic</h2>
+            
+            <h3>Concept Introduction</h3>
+            <p>The Output & Archiving Logic handles the <strong>generation, storage, and retrieval of permanent transaction documents</strong>, creating a reliable paper trail for both business and legal purposes.</p>
+            
+            <h3>What It Does</h3>
+            <p>This system manages:</p>
+            <ul>
+                <li>Reservation slip generation</li>
+                <li>Official receipt creation</li>
+                <li>Document archiving and organization</li>
+                <li>Long-term storage and retrieval</li>
+            </ul>
+            
+            <h3>How It Works: Document Generation Pipeline</h3>
+            
+            <h4>Step 1: Dynamic Rendering</h4>
+            
+            <div class="comparison-table">
+                <div class="comparison-bad">
+                    <h4>Traditional Approach (Avoided)</h4>
+                    <pre><code>Store static receipt text:
+"Guest: [NAME], Room: [ROOM]"</code></pre>
+                    <p><strong>Problems:</strong></p>
+                    <ul>
+                        <li>Template stored in database</li>
+                        <li>Uses unnecessary storage</li>
+                        <li>Difficult to update format</li>
+                        <li>Inconsistent across versions</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-good">
+                    <h4>Our Approach</h4>
+                    <pre><code>Generate on-the-fly:
+1. Fetch latest transaction data
+2. Apply current template
+3. Render with live data
+4. Save as file</code></pre>
+                    <p><strong>Benefits:</strong></p>
+                    <ul>
+                        <li>Always uses latest data</li>
+                        <li>Template updates globally</li>
+                        <li>Minimal storage</li>
+                        <li>Consistent formatting</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h4>Step 2: Naming Convention</h4>
+            
+            <p><strong>Our Standard:</strong></p>
+            <pre><code>[GuestLastName]-[Date]-[ReservationID].pdf
+
+Examples:
+  Doe-20260217-RES-20260217-A4B2.pdf
+  Smith-20260218-RES-20260218-K8M3.pdf</code></pre>
+            
+            <p><strong>Benefits:</strong></p>
+            <ol>
+                <li><strong>Alphabetical Sorting:</strong> Files organize by guest name naturally</li>
+                <li><strong>Date Searchability:</strong> Can locate by transaction date</li>
+                <li><strong>Unique Identification:</strong> Reservation ID prevents duplicates</li>
+                <li><strong>Human-Readable:</strong> Staff can identify files visually</li>
+            </ol>
+            
+            <h4>Step 3: Persistent Storage</h4>
+            
+            <p><strong>Storage Architecture:</strong></p>
+            <pre><code>Server Directory Structure:
+/var/hotel-system/
+  /receipts/
+    /2026/
+      /02/
+        Doe-20260217-RES-20260217-A4B2.pdf
+        Smith-20260217-RES-20260217-K8M3.pdf
+      /03/
+        Johnson-20260301-RES-20260301-P7Q2.pdf
+  /reservations/
+    /2026/
+      /02/
+        Doe-20260217-RES-20260217-A4B2-Confirmation.pdf</code></pre>
+            
+            <p><strong>Storage Features:</strong></p>
+            <ul>
+                <li><strong>Protected Directory:</strong> Only system and authorized admins can access</li>
+                <li><strong>Year/Month Organization:</strong> Simplifies bulk operations</li>
+                <li><strong>Redundant Backup:</strong> Files backed up nightly to separate drive</li>
+            </ul>
+            
+            <h3>Document Types Generated</h3>
+            
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Generated When</th>
+                    <th>Contains</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><strong>Reservation Confirmation</strong></td>
+                    <td>Booking created (Pending)</td>
+                    <td>Reservation #, guest details, dates, payment deadline</td>
+                    <td>Guest reference, transaction record</td>
+                </tr>
+                <tr>
+                    <td><strong>Official Receipt</strong></td>
+                    <td>Payment completed (Confirmed)</td>
+                    <td>All confirmation details + payment info, "PAID" stamp</td>
+                    <td>Proof of payment, accounting</td>
+                </tr>
+                <tr>
+                    <td><strong>Check-In Summary</strong></td>
+                    <td>Guest checks in</td>
+                    <td>Room assignment, check-in time, special requests</td>
+                    <td>Front desk reference, coordination</td>
+                </tr>
+            </table>
+            
+            <h3>Why It's Important</h3>
+            
+            <h4>Legal Compliance:</h4>
+            <ul>
+                <li>Permanent record of transactions</li>
+                <li>Supports tax audits</li>
+                <li>Protects against disputes</li>
+                <li>Meets regulatory requirements</li>
+            </ul>
+            
+            <h4>Business Operations:</h4>
+            <ul>
+                <li>Guest can request reprints</li>
+                <li>Accounting department has backups</li>
+                <li>Supports financial reporting</li>
+                <li>Enables historical analysis</li>
+            </ul>
+            
+            <h4>Data Redundancy:</h4>
+            <ul>
+                <li>If database record corrupted, files provide backup</li>
+                <li>Can reconstruct transaction history</li>
+                <li>Disaster recovery capability</li>
+            </ul>
+            
+            <div class="tip">
+                This shows "belt and suspenders" approach – data exists in both database AND permanent files.
+            </div>
+            
+            <div class="summary">
+                <h4>Quick Summary</h4>
+                <ul class="checklist">
+                    <li>Documents generated dynamically using latest data</li>
+                    <li>Predictable naming: GuestName-Date-ReservationID</li>
+                    <li>Files stored in protected, organized directory structure</li>
+                    <li>Provides permanent backup independent of database</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- QUICK REFERENCE GUIDE -->
+        <h1>5. Quick Reference Guide</h1>
+        
+        <h2>Key Terminology Reference Table</h2>
+        
+        <table>
+            <tr>
+                <th>Term</th>
+                <th>Definition</th>
+                <th>Why It Matters</th>
+            </tr>
+            <tr>
+                <td><strong>Session Isolation</strong></td>
+                <td>Keeping each user's data completely separate</td>
+                <td>Prevents data leaks between guests</td>
+            </tr>
+            <tr>
+                <td><strong>Dynamic Data Fetching</strong></td>
+                <td>Retrieving information from database in real-time</td>
+                <td>Allows instant updates without code changes</td>
+            </tr>
+            <tr>
+                <td><strong>Business Logic Validation</strong></td>
+                <td>Rules that reflect real-world constraints</td>
+                <td>Prevents impossible bookings from entering system</td>
+            </tr>
+            <tr>
+                <td><strong>Collision Analysis</strong></td>
+                <td>Detecting scheduling conflicts between reservations</td>
+                <td>Prevents double-booking problems</td>
+            </tr>
+            <tr>
+                <td><strong>Atomic Transaction</strong></td>
+                <td>All-or-nothing database operation</td>
+                <td>Ensures data consistency</td>
+            </tr>
+            <tr>
+                <td><strong>Data Aggregation</strong></td>
+                <td>Combining multiple records into summary statistics</td>
+                <td>Provides business intelligence</td>
+            </tr>
+            <tr>
+                <td><strong>Append-Only Log</strong></td>
+                <td>Record that can only add entries, never edit/delete</td>
+                <td>Ensures audit trail integrity</td>
+            </tr>
+            <tr>
+                <td><strong>Prepared Statements</strong></td>
+                <td>Separating SQL code from user data</td>
+                <td>Prevents SQL injection attacks</td>
+            </tr>
+            <tr>
+                <td><strong>Session Fingerprinting</strong></td>
+                <td>Creating unique identifier for user's device</td>
+                <td>Detects session hijacking</td>
+            </tr>
+            <tr>
+                <td><strong>CSRF Token</strong></td>
+                <td>Random value verifying request legitimacy</td>
+                <td>Prevents cross-site request forgery</td>
+            </tr>
+            <tr>
+                <td><strong>Foreign Key</strong></td>
+                <td>Database field linking to another table</td>
+                <td>Maintains relational integrity</td>
+            </tr>
+        </table>
+
+        <h2>Defense Response Templates</h2>
+        
+        <div class="exercise">
+            <h4>Template 1: "Why is this system better than manual booking?"</h4>
+            <p><strong>Your Response:</strong></p>
+            <p>"Our system eliminates three major operational problems:</p>
+            <ol>
+                <li><strong>Human Error</strong> – Manual booking is prone to double-booking and calculation mistakes. Our collision analysis ensures rooms are never promised to two guests simultaneously.</li>
+                <li><strong>Time Consumption</strong> – Staff spend hours tracking payment deadlines. Our lifecycle automation handles this instantly and continuously.</li>
+                <li><strong>Security Vulnerabilities</strong> – Manual systems can't enforce complex security rules consistently. Our multi-layered framework protects against SQL injection, session hijacking, and CSRF attacks automatically.</li>
+            </ol>
+            <p>The result: staff focus on hospitality, not paperwork, while maintaining higher accuracy and security."</p>
+        </div>
+        
+        <div class="exercise">
+            <h4>Template 2: "How does your system prevent double-booking?"</h4>
+            <p><strong>Your Response:</strong></p>
+            <p>"We implement collision analysis. When a guest selects dates, the backend cross-references their requested stay against ALL existing bookings – including Confirmed, Checked-in, AND Pending reservations.</p>
+            <p>The critical difference: Most systems ignore pending bookings, creating a 'race condition.' Our system blocks rooms even for unpaid reservations during their 30-minute payment window, guaranteeing that rooms can never be promised to multiple guests simultaneously.</p>
+            <p>This is enforced at the database level, making it impossible to bypass even with direct database access."</p>
+        </div>
+        
+        <div class="exercise">
+            <h4>Template 3: "What makes your backend secure?"</h4>
+            <p><strong>Your Response:</strong></p>
+            <p>"We implement a defense-in-depth security model with three critical layers:</p>
+            <ol>
+                <li><strong>Input Sanitization</strong> – We use prepared statements that separate SQL instructions from user data, making SQL injection attacks technically impossible.</li>
+                <li><strong>Session Fingerprinting</strong> – We capture a unique signature of each admin's browser. If a session ID is stolen and used from a different device, the system detects the mismatch and terminates the session immediately.</li>
+                <li><strong>CSRF Protection</strong> – Every form generates a cryptographically random token that must be validated server-side. This prevents attackers from tricking users into performing unauthorized actions.</li>
+            </ol>
+            <p>Each layer addresses a different attack vector, so even if one layer were compromised, the others provide backup protection."</p>
+        </div>
+
+        <hr>
+
+        <!-- STUDY EXERCISES -->
+        <h1>6. Study Exercises</h1>
+        
+        <div class="exercise">
+            <h4>Exercise 1: Calculation Practice</h4>
+            <p><strong>Scenario:</strong> Calculate the total price for this booking:</p>
+            <ul>
+                <li>Room Type: Premium ($150/night)</li>
+                <li>Adults: 4</li>
+                <li>Children: 2 (ages 4 and 7)</li>
+                <li>Check-in: Feb 15, 2026</li>
+                <li>Check-out: Feb 18, 2026</li>
+                <li>Booking Fee: $15</li>
+            </ul>
+            
+            <p><strong>Show your work:</strong></p>
+            <ol>
+                <li>Base rate per night: <em>_______</em></li>
+                <li>Extra guest fees: <em>_______</em></li>
+                <li>Number of nights: <em>_______</em></li>
+                <li>Subtotal calculation: <em>_______</em></li>
+                <li>Final total: <em>_______</em></li>
+            </ol>
+            
+            <details style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                <summary style="cursor: pointer; font-weight: bold;">Click to reveal answer</summary>
+                <ol style="margin-top: 10px;">
+                    <li>Base rate: $150/night</li>
+                    <li>Extra fees: (2 extra adults × $20) + (1 child over 5 × $10) = $50/night</li>
+                    <li>Nights: 3 nights</li>
+                    <li>Subtotal: ($150 + $50) × 3 = $600</li>
+                    <li>Final total: $600 + $15 = <strong>$615</strong></li>
+                </ol>
+            </details>
+        </div>
+        
+        <div class="exercise">
+            <h4>Exercise 2: Security Scenario Analysis</h4>
+            <p><strong>Scenario:</strong> An attacker attempts to inject SQL code through the guest name field.</p>
+            
+            <p><strong>Questions:</strong></p>
+            <ol>
+                <li>What specific mechanism prevents this attack?</li>
+                <li>At what layer does the protection occur?</li>
+                <li>What happens to the malicious input?</li>
+                <li>Would the attack succeed if prepared statements weren't used?</li>
+            </ol>
+            
+            <details style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                <summary style="cursor: pointer; font-weight: bold;">Click to reveal answer</summary>
+                <ol style="margin-top: 10px;">
+                    <li><strong>Mechanism:</strong> Prepared statements with parameter binding</li>
+                    <li><strong>Layer:</strong> Database access layer (Input Sanitization - Layer 1)</li>
+                    <li><strong>What happens:</strong> The input is treated as literal string data, not executable SQL code. Special characters are escaped automatically.</li>
+                    <li><strong>Without protection:</strong> Yes, the attack would succeed. The malicious SQL would be executed, potentially exposing or deleting all database records.</li>
+                </ol>
+            </details>
+        </div>
+        
+        <div class="exercise">
+            <h4>Exercise 3: Database Relationship Mapping</h4>
+            <p><strong>Explain what would happen in these scenarios:</strong></p>
+            
+            <p><strong>Scenario A:</strong> Admin tries to delete a room type that has 3 confirmed bookings.</p>
+            <p><strong>Scenario B:</strong> A guest profile is deleted that has temporary session data.</p>
+            
+            <p><strong>Questions:</strong></p>
+            <ol>
+                <li>What database mechanism controls these outcomes?</li>
+                <li>Which scenario uses RESTRICT? Which uses CASCADE?</li>
+                <li>Why is each behavior appropriate?</li>
+            </ol>
+            
+            <details style="margin-top: 20px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+                <summary style="cursor: pointer; font-weight: bold;">Click to reveal answer</summary>
+                <div style="margin-top: 10px;">
+                    <p><strong>1. Mechanism:</strong> Foreign key constraints</p>
+                    <p><strong>2. Which uses which:</strong></p>
+                    <ul>
+                        <li>Scenario A uses RESTRICT – deletion is blocked</li>
+                        <li>Scenario B uses CASCADE – related data deleted automatically</li>
+                    </ul>
+                    <p><strong>3. Why appropriate:</strong></p>
+                    <ul>
+                        <li><strong>RESTRICT for bookings:</strong> Bookings are critical business data with legal/financial importance. Deleting a room with active bookings would create operational chaos.</li>
+                        <li><strong>CASCADE for session data:</strong> Session data is temporary and has no meaning without the parent guest profile. Automatic cleanup prevents orphaned records.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <hr>
+
+        <!-- CONCLUSION -->
+        <h1>7. Conclusion</h1>
+        
+        <h2>What You've Learned</h2>
+        
+        <div class="callout-success callout">
+            <p><strong>This module has covered:</strong></p>
+            <ul class="checklist">
+                <li><strong>Complete System Flow</strong> – From guest interaction through backend processing to admin oversight</li>
+                <li><strong>Five Backend Systems</strong> – Lifecycle automation, calculation engine, security framework, database integrity, and output logic</li>
+                <li><strong>Security Measures</strong> – Multi-layered protection against common web vulnerabilities</li>
+                <li><strong>Professional Terminology</strong> – Industry-standard vocabulary for technical discussions</li>
+                <li><strong>Defense Strategies</strong> – Template responses and key talking points</li>
+            </ul>
+        </div>
+        
+        <h2>Study Tips for Defense</h2>
+        
+        <h3>Before Your Defense:</h3>
+        <ol>
+            <li><strong>Review Terminology Section</strong> – Ensure you can define each key term without hesitation</li>
+            <li><strong>Practice Response Templates</strong> – Memorize the structure, not word-for-word</li>
+            <li><strong>Understand "Why" Not Just "What"</strong> – Panelists care more about reasoning than features</li>
+            <li><strong>Connect to Real Problems</strong> – Frame features as solutions to industry challenges</li>
+            <li><strong>Use Concrete Examples</strong> – Specific scenarios are more convincing than abstract concepts</li>
+        </ol>
+        
+        <h3>During Your Defense:</h3>
+        <ol>
+            <li><strong>Listen Carefully</strong> – Ensure you understand the question before answering</li>
+            <li><strong>Structure Your Responses</strong> – Use "First... Second... Third..." format</li>
+            <li><strong>Be Honest</strong> – If you don't know something, acknowledge it professionally</li>
+            <li><strong>Show Enthusiasm</strong> – Demonstrate pride in your design decisions</li>
+            <li><strong>Use Visual Aids</strong> – Reference your demo during explanations</li>
+        </ol>
+        
+        <h2>Final Thoughts</h2>
+        
+        <p>This system represents thoughtful engineering that balances:</p>
+        <ul>
+            <li><strong>Usability</strong> with <strong>Security</strong></li>
+            <li><strong>Automation</strong> with <strong>Control</strong></li>
+            <li><strong>Complexity</strong> with <strong>Maintainability</strong></li>
+        </ul>
+        
+        <div style="background: #fff3cd; border: 2px solid #ffc107; padding: 30px; border-radius: 8px; margin: 40px 0; text-align: center;">
+            <h3 style="color: #856404; margin-top: 0;">🎯 Remember</h3>
+            <p style="font-size: 1.2em; margin: 20px 0;">The best defense isn't memorizing facts – it's understanding the <strong>reasoning</strong> behind every design decision.</p>
+            <p style="color: #856404; font-size: 1.1em; margin-bottom: 0;"><strong>Good luck with your defense!</strong></p>
+        </div>
+        
+        <hr>
+        
+        <div style="text-align: center; padding: 40px 0; color: #7f8c8d;">
+            <p style="font-size: 1.1em; margin: 10px 0;"><strong>End of Study Module</strong></p>
+            <p>Version 1.0 – February 2026</p>
+            <p style="margin-top: 30px;">Created for comprehensive defense preparation</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Print functionality
+        function printModule() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
+
